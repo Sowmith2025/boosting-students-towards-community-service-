@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Service Portal — Student Engagement</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap header-wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5l3 9 4-16 3 7h5"/></svg>
+        </div>
+        <div>
+          <h1>Boosting Student Engagement in Community Service</h1>
+          <div class="chips">
+            <span class="chip orange">Platform & Portal</span>
+            <span class="chip blue">Education / Community Service</span>
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <button class="secondary" id="openMobile">Mobile App</button>
+        <button class="secondary" id="exportJSON">Export Data</button>
+        <button class="secondary" id="importJSON">Import Data</button>
+        <input id="importFile" class="sr" type="file" accept="application/json" aria-label="Import JSON data" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card">
+        <h2>Background & Objective</h2>
+        <div class="content">
+          <p class="muted">Volunteering and social impact initiatives enrich student life and benefit the broader community, but opportunities are often poorly advertised or difficult to access. This leads to low participation and missed chances for personal growth, skill development, and positive community impact.</p>
+          <p class="muted">Build a platform that centralizes volunteering opportunities, enables easy sign-up, and tracks participation and impact. The system recognizes active contributors, encourages engagement, and provides data to help organizers plan impactful events.</p>
+          <div class="sep"></div>
+          <div class="kpis" id="kpis">
+            <div class="kpi"><div class="v" id="k_totalEvents">0</div><div class="l">Events</div></div>
+            <div class="kpi"><div class="v" id="k_totalVolunteers">0</div><div class="l">Volunteers</div></div>
+            <div class="kpi"><div class="v" id="k_totalHours">0</div><div class="l">Hours Logged</div></div>
+            <div class="kpi"><div class="v" id="k_checkins">0</div><div class="l">Check-ins</div></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2>Create Event</h2>
+        <div class="content">
+          <div class="cols">
+            <div><label>Title<input id="e_title" placeholder="Tree Plantation Drive"/></label></div>
+            <div><label>Date<input id="e_date" type="date"/></label></div>
+            <div><label>Location<input id="e_loc" placeholder="Campus Ground"/></label></div>
+            <div><label>Capacity<input id="e_cap" type="number" min="1" value="50"/></label></div>
+          </div>
+          <label class="mt8">Description<textarea id="e_desc" placeholder="Short summary of the event"></textarea></label>
+          <div class="right mt8"><button id="addEvent">Add Event</button></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card mt-18">
+      <h2>Service Portal — Opportunities & Sign-up</h2>
+      <div class="content">
+        <div class="toolbar">
+          <input id="search" placeholder="Search events..."/>
+        </div>
+        <table id="eventsTable">
+          <thead><tr><th>Title</th><th>Date</th><th>Location</th><th>Capacity</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card mt-18">
+      <h2>Custom Tables — Hours & Participation</h2>
+      <div class="content">
+        <div class="cols">
+          <div>
+            <label>Volunteer Name<input id="h_name" placeholder="Your full name"/></label>
+            <label>Event<select id="h_event"></select></label>
+          </div>
+          <div>
+            <label>Hours<input id="h_hours" type="number" min="0" step="0.5" value="1"/></label>
+            <label>Notes<textarea id="h_notes" placeholder="What did you do?"></textarea></label>
+          </div>
+        </div>
+        <div class="right mt8"><button id="addHours">Add Hours</button></div>
+        <div class="sep"></div>
+        <table id="hoursTable">
+          <thead><tr><th>Volunteer</th><th>Event</th><th>Hours</th><th>Notes</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card mt-18">
+      <h2>Notifications — Reminders & Recognition</h2>
+      <div class="content">
+        <div class="cols">
+          <div><label>Message<input id="n_msg" placeholder="Reminder: Blood donation camp at 10 AM"/></label></div>
+          <div><label>Audience<select id="n_aud"><option value="all">All</option><option value="top">Top Contributors</option></select></label></div>
+        </div>
+        <div class="right mt8">
+          <button id="sendNotif">Send Notification</button>
+          <button class="secondary" id="enablePush">Enable Browser Push</button>
+        </div>
+        <div class="sep"></div>
+        <ul id="notifFeed" class="muted"></ul>
+      </div>
+    </section>
+
+    <section class="card mt-18">
+      <h2>Dashboards — Impact & Participation</h2>
+      <div class="content">
+        <canvas id="chart" width="900" height="320"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <div class="sheet" id="sheet">
+    <div class="bar"></div>
+    <div class="sheet-padding">
+      <div class="center space-between">
+        <strong>Mobile — Discover & Check-in</strong>
+        <button class="secondary" id="closeMobile">Close</button>
+      </div>
+      <div class="sep"></div>
+      <div class="cols">
+        <div><label>Choose Event<select id="m_event"></select></label></div>
+        <div><label>Your Name<input id="m_name" placeholder="Full name"/></label></div>
+      </div>
+      <div class="right mt8"><button id="checkIn">Check-in</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
